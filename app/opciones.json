@@ -1,0 +1,918 @@
+{
+ "columnas": [
+  "CONDICION",
+  "ACUDE_SOLA",
+  "INFORMANTE",
+  "FORMA_INGRESO",
+  "VICTIMA_PERUANA",
+  "VICTIMA_CUENTA_DNI",
+  "VICTIMA_EXTRANJERA",
+  "VICTIMA_PAIS_EXTRANJERO",
+  "VICTIMA_CARNE_EXTRANJERIA",
+  "VICTIMA_SOLICITANTE_REFUGIO",
+  "VICTIMA_REFUGIADO",
+  "VICTIMA_SOLICITANTE_ASILO",
+  "VICTIMA_ASILADO",
+  "VICTIMA_APATRIDA",
+  "VICTIMA_OTRA_SIT_MIGR",
+  "VICTIMA_NINGUNA_SIT_MIGR",
+  "EDAD_VICTIMA",
+  "VICTIMA_GESTANDO",
+  "HIJAS_VIVAS_0_17",
+  "HIJOS_VIVOS_0_17",
+  "HIJAS_VIVAS_18_MAS",
+  "HIJOS_VIVOS_18_MAS",
+  "LENGUA_MATERNA_VICTIMA",
+  "ETNIA_VICTIMA",
+  "DPTO_DOMICILIO",
+  "AREA_RESIDENCIA_DOMICILIO",
+  "ESTADO_CIVIL_VICTIMA",
+  "NIVEL_EDUCATIVO_VICTIMA",
+  "ESTUDIA",
+  "LUGAR_ESTUDIA",
+  "TIPO_GESTION_ESTUDIA",
+  "TRABAJA_VICTIMA",
+  "OCUPACION_VICTIMA",
+  "SIS_SEGURO",
+  "ESSALUD_SEGURO",
+  "PRIVADO_SEGURO",
+  "PNP_SEGURO",
+  "OTRO_SEGURO",
+  "NINGUN_SEGURO",
+  "DISCAPACIDAD_VICTIMA",
+  "AGRESOR_PERUANO",
+  "AGRESOR_CUENTA_DNI",
+  "AGRESOR_EXTRANJERO",
+  "AGRESOR_PAIS_EXTRANJERO",
+  "AGRESOR_CARNE_EXTRANJERIA",
+  "AGRESOR_SOLICITANTE_REFUGIO",
+  "AGRESOR_REFUGIADO",
+  "AGRESOR_SOLICITANTE_ASILO",
+  "AGRESOR_ASILADO",
+  "AGRESOR_APATRIDA",
+  "AGRESOR_OTRA_SIT_MIGR",
+  "AGRESOR_NINGUNA_SIT_MIGR",
+  "VINCULO_AGRESOR_VICTIMA",
+  "VINCULO_PAREJA",
+  "VINCULO_FAMILIAR",
+  "SIN_VINCULO",
+  "AGRESOR_VIVE_CASA_VICTIMA",
+  "AGRESOR_AREA_RESIDENCIA_DOMICILIO",
+  "EDAD_AGRESOR",
+  "SEXO_AGRESOR",
+  "NIVEL_EDUCATIVO_AGRESOR",
+  "TRABAJA_AGRESOR",
+  "OCUPACION_AGRESOR",
+  "DISCAPACIDAD_AGRESOR",
+  "DEPENDE_VICTIMA_FEMINICIDIO",
+  "PRIMERA_VEZ_AGREDE",
+  "FRECUENCIA_AGREDE",
+  "ESTADO_AGRESOR_U_A",
+  "ESTADO_AGRESOR_G",
+  "ESTADO_VICTIMA_U_A",
+  "ESTADO_VICTIMA_G",
+  "TRATAMIENTO_PSICOLOGICO",
+  "TRATAMIENTO_PSIQUIATRICO",
+  "ATENCION_MEDICA",
+  "OTRO_TRATAMIENTO",
+  "NINGUN_TRATAMIENTO",
+  "CONTINUA_RECIBIENDO_TRATAMIENTO",
+  "ANTECEDENTE_DESAPARICION",
+  "FACTOR_AGRESOR_CONSUMO_ALCOHOL",
+  "FACTOR_AGRESOR_CONSUME_DROGA",
+  "FACTOR_VICTIMA_DISCAPACIDAD",
+  "FACTOR_VICTIMA_ABUSO_CONSUMO_ALCOHOL",
+  "FACTOR_VICTIMA_CONSUME_DROGAS",
+  "VULNERABILIDAD_VICTIMA_LGBTI",
+  "VULNERABILIDAD_VICTIMA_VIH",
+  "VINCULO_AFECTIVO_FAMILIA",
+  "VINCULO_AFECTIVO_AMIGOS",
+  "VINCULO_AFECTIVO_VECINOS",
+  "VINCULO_AFECTIVO_ASOCIACIONES",
+  "VINCULO_AFECTIVO_ORGANIZACIONES_CIVICAS",
+  "VINCULO_AFECTIVO_COMPAÑEROS_TRABAJO",
+  "VINCULO_AFECTIVO_OTRO",
+  "VINCULO_AFECTIVO_NINGUNO",
+  "INTERPUSO_DENUNCIA",
+  "CUENTA_MEDIDAS_PROTECCION",
+  "CUENTA_MEDIDAS_CAUTELARES",
+  "REDES_FAM_SOC",
+  "MES_INGRESO",
+  "DIA_SEMANA_INGRESO"
+ ],
+ "por_defecto": {
+  "CONDICION": "Nuevo",
+  "ACUDE_SOLA": "Si",
+  "INFORMANTE": "Si",
+  "FORMA_INGRESO": "Derivado por la PNP",
+  "VICTIMA_PERUANA": "Si",
+  "VICTIMA_CUENTA_DNI": "Si",
+  "VICTIMA_EXTRANJERA": "No",
+  "VICTIMA_PAIS_EXTRANJERO": null,
+  "VICTIMA_CARNE_EXTRANJERIA": null,
+  "VICTIMA_SOLICITANTE_REFUGIO": null,
+  "VICTIMA_REFUGIADO": null,
+  "VICTIMA_SOLICITANTE_ASILO": null,
+  "VICTIMA_ASILADO": null,
+  "VICTIMA_APATRIDA": null,
+  "VICTIMA_OTRA_SIT_MIGR": null,
+  "VICTIMA_NINGUNA_SIT_MIGR": null,
+  "EDAD_VICTIMA": 27.0,
+  "VICTIMA_GESTANDO": "No",
+  "HIJAS_VIVAS_0_17": 0.0,
+  "HIJOS_VIVOS_0_17": 0.0,
+  "HIJAS_VIVAS_18_MAS": 0.0,
+  "HIJOS_VIVOS_18_MAS": 0.0,
+  "LENGUA_MATERNA_VICTIMA": "Castellano",
+  "ETNIA_VICTIMA": "Mestizo",
+  "DPTO_DOMICILIO": 15.0,
+  "AREA_RESIDENCIA_DOMICILIO": "Urbano",
+  "ESTADO_CIVIL_VICTIMA": "Soltero/a",
+  "NIVEL_EDUCATIVO_VICTIMA": "Secundaria incompleta",
+  "ESTUDIA": "No",
+  "LUGAR_ESTUDIA": null,
+  "TIPO_GESTION_ESTUDIA": null,
+  "TRABAJA_VICTIMA": "No",
+  "OCUPACION_VICTIMA": null,
+  "SIS_SEGURO": "Si",
+  "ESSALUD_SEGURO": null,
+  "PRIVADO_SEGURO": null,
+  "PNP_SEGURO": null,
+  "OTRO_SEGURO": null,
+  "NINGUN_SEGURO": null,
+  "DISCAPACIDAD_VICTIMA": "No",
+  "AGRESOR_PERUANO": "Si",
+  "AGRESOR_CUENTA_DNI": "Si",
+  "AGRESOR_EXTRANJERO": "No",
+  "AGRESOR_PAIS_EXTRANJERO": null,
+  "AGRESOR_CARNE_EXTRANJERIA": null,
+  "AGRESOR_SOLICITANTE_REFUGIO": null,
+  "AGRESOR_REFUGIADO": null,
+  "AGRESOR_SOLICITANTE_ASILO": null,
+  "AGRESOR_ASILADO": null,
+  "AGRESOR_APATRIDA": null,
+  "AGRESOR_OTRA_SIT_MIGR": null,
+  "AGRESOR_NINGUNA_SIT_MIGR": null,
+  "VINCULO_AGRESOR_VICTIMA": "Vínculo relacional de pareja",
+  "VINCULO_PAREJA": null,
+  "VINCULO_FAMILIAR": null,
+  "SIN_VINCULO": null,
+  "AGRESOR_VIVE_CASA_VICTIMA": "No",
+  "AGRESOR_AREA_RESIDENCIA_DOMICILIO": null,
+  "EDAD_AGRESOR": 37.0,
+  "SEXO_AGRESOR": "Hombre",
+  "NIVEL_EDUCATIVO_AGRESOR": "Secundaria completa",
+  "TRABAJA_AGRESOR": "Si",
+  "OCUPACION_AGRESOR": null,
+  "DISCAPACIDAD_AGRESOR": "No",
+  "DEPENDE_VICTIMA_FEMINICIDIO": "No",
+  "PRIMERA_VEZ_AGREDE": "No",
+  "FRECUENCIA_AGREDE": "Intermitente",
+  "ESTADO_AGRESOR_U_A": "Sobrio/a",
+  "ESTADO_AGRESOR_G": "Sobrio/a",
+  "ESTADO_VICTIMA_U_A": "Sobrio/a",
+  "ESTADO_VICTIMA_G": "Sobrio/a",
+  "TRATAMIENTO_PSICOLOGICO": null,
+  "TRATAMIENTO_PSIQUIATRICO": null,
+  "ATENCION_MEDICA": null,
+  "OTRO_TRATAMIENTO": null,
+  "NINGUN_TRATAMIENTO": "Si",
+  "CONTINUA_RECIBIENDO_TRATAMIENTO": "No",
+  "ANTECEDENTE_DESAPARICION": "No",
+  "FACTOR_AGRESOR_CONSUMO_ALCOHOL": null,
+  "FACTOR_AGRESOR_CONSUME_DROGA": null,
+  "FACTOR_VICTIMA_DISCAPACIDAD": null,
+  "FACTOR_VICTIMA_ABUSO_CONSUMO_ALCOHOL": null,
+  "FACTOR_VICTIMA_CONSUME_DROGAS": null,
+  "VULNERABILIDAD_VICTIMA_LGBTI": null,
+  "VULNERABILIDAD_VICTIMA_VIH": null,
+  "VINCULO_AFECTIVO_FAMILIA": "Si",
+  "VINCULO_AFECTIVO_AMIGOS": null,
+  "VINCULO_AFECTIVO_VECINOS": null,
+  "VINCULO_AFECTIVO_ASOCIACIONES": null,
+  "VINCULO_AFECTIVO_ORGANIZACIONES_CIVICAS": null,
+  "VINCULO_AFECTIVO_COMPAÑEROS_TRABAJO": null,
+  "VINCULO_AFECTIVO_OTRO": null,
+  "VINCULO_AFECTIVO_NINGUNO": null,
+  "INTERPUSO_DENUNCIA": "Si",
+  "CUENTA_MEDIDAS_PROTECCION": "No",
+  "CUENTA_MEDIDAS_CAUTELARES": "No",
+  "REDES_FAM_SOC": "Si",
+  "MES_INGRESO": 6.0,
+  "DIA_SEMANA_INGRESO": 2.0
+ },
+ "categorias": {
+  "CONDICION": [
+   "Nuevo",
+   "Reingreso",
+   "Reincidente",
+   "Derivado",
+   "Continuador"
+  ],
+  "ACUDE_SOLA": [
+   "Si",
+   "No",
+   "Ficha de condición Derivado o Continuador",
+   "Ficha aperturada fuera del CEM"
+  ],
+  "INFORMANTE": [
+   "Si",
+   "No"
+  ],
+  "FORMA_INGRESO": [
+   "Derivado por la PNP",
+   "Persona acude directamente al servicio",
+   "Centro Emergencia Mujer (CEM)",
+   "Ficha de Derivación de la Línea 100",
+   "Servicio de Atención Urgente (SAU)",
+   "Personal de atención del CEM detecta e inserta el caso al servicio del CEM",
+   "Derivado por el Ministerio Público",
+   "Derivado por el Poder Judicial",
+   "Ficha de Notificación de Caso",
+   "Servicio de Atención Rural (SAR)",
+   "Entidad pública (sistema de salud, educativo, servicios sociales)",
+   "Persona acude al servicio por otro motivo o solicita orientación por otras materias",
+   "Personal de promoción del CEM detecta e inserta el caso al servicio del CEM",
+   "Ficha de Notificación del Establecimiento de Salud (EE.SS.)",
+   "Personal de la Sede Central del Programa Nacional AURORA",
+   "Unidad del MIMP",
+   "Oficio emitido por la UGEL o la DRE",
+   "Derivado por el Servicio de Defensa Pública del MINJUSDH",
+   "Ficha de Derivación del Chat 100",
+   "Centro de Atención Institucional (CAI)",
+   "Agente comunitario",
+   "Institución privada"
+  ],
+  "VICTIMA_PERUANA": [
+   "Si",
+   "No"
+  ],
+  "VICTIMA_CUENTA_DNI": [
+   "Si",
+   "No"
+  ],
+  "VICTIMA_EXTRANJERA": [
+   "No",
+   "Si"
+  ],
+  "VICTIMA_PAIS_EXTRANJERO": [
+   "Venezuela",
+   "Colombia",
+   "Bolivia",
+   "Ecuador",
+   "Argentina",
+   "Chile",
+   "Brasil",
+   "Estados Unidos",
+   "Mexico",
+   "Japon",
+   "Alemania",
+   "España",
+   "Rusia",
+   "China",
+   "Paraguay",
+   "Italia",
+   "Francia",
+   "Suecia",
+   "Filipinas",
+   "Cuba",
+   "Panama",
+   "San Cristobal y Nieves",
+   "Nicaragua",
+   "Bulgaria",
+   "Polonia",
+   "Costa Rica",
+   "Corea del Norte",
+   "Haiti",
+   "Belgica",
+   "Arabia Saudita",
+   "Reino Unido",
+   "Guatemala",
+   "Paises Bajos",
+   "Uganda"
+  ],
+  "VICTIMA_CARNE_EXTRANJERIA": [
+   "Si",
+   "No"
+  ],
+  "VICTIMA_SOLICITANTE_REFUGIO": [
+   "Si"
+  ],
+  "VICTIMA_REFUGIADO": [
+   "Si"
+  ],
+  "VICTIMA_SOLICITANTE_ASILO": [
+   "Si"
+  ],
+  "VICTIMA_ASILADO": [
+   "Si"
+  ],
+  "VICTIMA_APATRIDA": [],
+  "VICTIMA_OTRA_SIT_MIGR": [
+   "Si"
+  ],
+  "VICTIMA_NINGUNA_SIT_MIGR": [
+   "Si"
+  ],
+  "VICTIMA_GESTANDO": [
+   "No",
+   "Si"
+  ],
+  "LENGUA_MATERNA_VICTIMA": [
+   "Castellano",
+   "Quechua",
+   "Aimara",
+   "Awajún / Aguaruna",
+   "No sabe/no responde",
+   "Asháninka",
+   "Otra lengua indígena u originaria",
+   "Matsigenka / Machiguenga",
+   "No escucha/o ni habla/o",
+   "Portugués",
+   "Otra lengua extranjera",
+   "Shipibo - Konibo",
+   "Lengua de señas peruanas",
+   "Shawi / Chayahuita",
+   "Achuar"
+  ],
+  "ETNIA_VICTIMA": [
+   "Mestizo",
+   "Quechua",
+   "Aimara",
+   "Blanco",
+   "No sabe/no responde",
+   "Indígena u originario de la Amazonía",
+   "Negro, moreno, zambo, mulato, afrodescendiente o parte del pueblo afroperuano",
+   "Otro",
+   "Perteneciente o parte de otro pueblo indígena u originario"
+  ],
+  "AREA_RESIDENCIA_DOMICILIO": [
+   "Urbano",
+   "Rural"
+  ],
+  "ESTADO_CIVIL_VICTIMA": [
+   "Soltero/a",
+   "Casado/a",
+   "Viudo/a",
+   "Divorciado/a"
+  ],
+  "NIVEL_EDUCATIVO_VICTIMA": [
+   "Secundaria incompleta",
+   "Secundaria completa",
+   "Primaria incompleta",
+   "Superior técnico completo",
+   "Superior universitario completo",
+   "Primaria completa",
+   "Superior técnico incompleto",
+   "Superior universitario incompleto",
+   "Sin nivel",
+   "Inicial",
+   "Maestría / Doctorado",
+   "Básica especial"
+  ],
+  "ESTUDIA": [
+   "No",
+   "Si"
+  ],
+  "LUGAR_ESTUDIA": [
+   "Institución Educativa (I.E.) / Colegio",
+   "Universidad",
+   "Instituto Superior",
+   "Otro"
+  ],
+  "TIPO_GESTION_ESTUDIA": [
+   "Pública",
+   "Privada"
+  ],
+  "TRABAJA_VICTIMA": [
+   "No",
+   "Si"
+  ],
+  "OCUPACION_VICTIMA": [
+   "Otra Ocupación",
+   "Comerciante, Vendedor/a",
+   "Campesino/a, Agricultor/a",
+   "Vendedor/a Ambulante",
+   "Obrero/a, Operador/a",
+   "Camarero/a, Barman, Mesero/a, Cocinero/a",
+   "El o la Docente",
+   "Empleado/a del Hogar, Nana",
+   "Enfermero/a",
+   "Cosmetólogo/a, Peluquero/a y Barbero",
+   "Administrador/a",
+   "Secretario/a, El o la Recepcionista, El o la Telefonista",
+   "Conductor/a, Chofer, Taxista, Mototaxista",
+   "Técnico/a",
+   "Abogado/a",
+   "Corte y Confección de Ropa, Fabricante de Prendas",
+   "Cajero/a",
+   "Contador/a",
+   "Ingeniero/a",
+   "El o la Albañil, Obrero/a de Construcción",
+   "Aeromozo/a, Azafata",
+   "Psicólogo/a, El o la Terapeuta",
+   "El o la Obstetra",
+   "Policía PNP",
+   "Seguridad, Guardaespaldas, Guardia de Seguridad",
+   "Cobrador/a",
+   "Ganadero/a",
+   "Artesano/a",
+   "Médico, Cirujano/a",
+   "Dentista, Odontólogo/a",
+   "El o la Conserje, Portero/a, Guardián/a, Vigilante",
+   "Actor/Actriz, Artista, Director/a de Espectáculos, Coreógrafo/a, Modelo, Músico, Escenógrafo/a, Bailarines/as",
+   "Panadero/a, Pastelero/a",
+   "Bacteriólogo/a, Farmacólogo/a, Biólogo/a, Científico/a",
+   "Basurero/a, Barrendero/a",
+   "Asistente/a Social",
+   "Decorador/a, Dibujante, Publicista, Diseñador/a de Publicidad",
+   "Empresario/a Exportador/a o Empresario/a Importador/a",
+   "Arquitecto/a",
+   "Agrónomo/a, Agrólogo/a, Arboricultor/a, Agrimensor/a, Topógrafo/a, Geógrafo/a",
+   "El o la Analista de Sistemas y Computación",
+   "Laboratorista (Técnico/a)",
+   "Nutricionista",
+   "El o la Agente, Intermediario/a o Corredor/a de Inmobiliario",
+   "Policía Municipal",
+   "El o la Maquinista, Operador/a de Maquinaria",
+   "Veterinario/a, Zoólogo/a, Zootécnico/a",
+   "Organizador/a de Eventos",
+   "Servicio de Almacenamiento, Almacenero/a",
+   "El o la Agente de Turismo/Viajes",
+   "El o la Mayorista, Comercio al por mayor",
+   "Fotógrafo/a, Operador/a de Cámara, Cine y TV, Locutor/a de Radio y TV, El/la Guionista",
+   "El o la Economista",
+   "Jardinero/a",
+   "El o la Periodista",
+   "Integrante de las Fuerzas Armadas",
+   "Zapatero/a",
+   "El o la Cambista, Compra/Venta de Moneda",
+   "Deportista Profesional, Atleta, Arbitro/a, Entrenador/a Deportivo/a",
+   "Visitador/a Médico/a",
+   "Quiropráctico/a, Kinesiterapeuta (Kinesiólogo/a)",
+   "El o la Agente, Intermediario/a o Corredor/a de Seguros",
+   "Repartidor/a",
+   "Mecánico/a",
+   "Relacionista Público/a e Industrial",
+   "Carpintero/a",
+   "El o la Intérprete, Traductor/a",
+   "Distribuidor/a",
+   "Sociólogo/a",
+   "Cerrajero/a",
+   "Constructor/a",
+   "Avicultor/a",
+   "Cargador/a",
+   "Ensamblador/a",
+   "Archivero/a",
+   "Gasfitero/a",
+   "Servicio de Alquiler de Vehículos",
+   "Actuario/a",
+   "El o la Electricista",
+   "Pescador/a",
+   "Paramédico/a",
+   "Escultor/a",
+   "Antropólogo/a, Arqueólogo/a y Etnólogo/a",
+   "Liquidador/a, Reclamaciones/Seguros",
+   "Transporte de Carga y/o Mudanza",
+   "El o la Capataz",
+   "Transportista",
+   "Reparación de Automóviles, Pintor/a retocador/a",
+   "Pintor/a",
+   "Aduanero/a, El o la Agente de Aduanas, El o la Inspector de Frontera",
+   "Productor/a de Cine, Radio, Televisión, Teatro",
+   "Joyero/a y/o Platero/a, Orfebre",
+   "Programador/a",
+   "Productor/a de Cultivos extensivos",
+   "Servicio de Alquiler de Videos y/o Equipos de sonido",
+   "Cartero/a",
+   "Armador/a de Barco",
+   "El o la Agente de Inmigración/Migración",
+   "Tramitador/a",
+   "Reparador/a de aparatos electrodomésticos",
+   "Tasador/a",
+   "El o la Agente de Bolsa",
+   "Autor/a Literario/a, Escritor/a y Crítico/a"
+  ],
+  "SIS_SEGURO": [
+   "Si"
+  ],
+  "ESSALUD_SEGURO": [
+   "Si"
+  ],
+  "PRIVADO_SEGURO": [
+   "Si"
+  ],
+  "PNP_SEGURO": [
+   "Si"
+  ],
+  "OTRO_SEGURO": [
+   "Si"
+  ],
+  "NINGUN_SEGURO": [
+   "Si"
+  ],
+  "DISCAPACIDAD_VICTIMA": [
+   "No",
+   "Si"
+  ],
+  "AGRESOR_PERUANO": [
+   "Si",
+   "No"
+  ],
+  "AGRESOR_CUENTA_DNI": [
+   "Si",
+   "No"
+  ],
+  "AGRESOR_EXTRANJERO": [
+   "No",
+   "Si"
+  ],
+  "AGRESOR_PAIS_EXTRANJERO": [
+   "Venezuela",
+   "Colombia",
+   "Ecuador",
+   "Estados Unidos",
+   "Bolivia",
+   "Chile",
+   "Argentina",
+   "España",
+   "Cuba",
+   "China",
+   "Brasil",
+   "Paises Bajos",
+   "Mexico",
+   "Japon",
+   "Italia",
+   "Reino Unido",
+   "Egipto",
+   "Francia",
+   "Rusia",
+   "Polonia",
+   "Ucrania",
+   "Alemania",
+   "Uruguay",
+   "Turquia",
+   "Belgica",
+   "India",
+   "Guatemala",
+   "Vietnam",
+   "Costa Rica",
+   "Hungria",
+   "Haiti",
+   "Arabia Saudita",
+   "Barbados",
+   "Tailandia",
+   "Israel",
+   "Republica dominicana",
+   "Noruega"
+  ],
+  "AGRESOR_CARNE_EXTRANJERIA": [
+   "Si",
+   "No"
+  ],
+  "AGRESOR_SOLICITANTE_REFUGIO": [
+   "Si"
+  ],
+  "AGRESOR_REFUGIADO": [
+   "Si"
+  ],
+  "AGRESOR_SOLICITANTE_ASILO": [
+   "Si"
+  ],
+  "AGRESOR_ASILADO": [
+   "Si"
+  ],
+  "AGRESOR_APATRIDA": [
+   "Si"
+  ],
+  "AGRESOR_OTRA_SIT_MIGR": [
+   "Si"
+  ],
+  "AGRESOR_NINGUNA_SIT_MIGR": [
+   "Si"
+  ],
+  "VINCULO_AGRESOR_VICTIMA": [
+   "Vínculo relacional de pareja",
+   "Vínculo relacional familiar",
+   "Sin vínculo relacional de pareja ni familiar"
+  ],
+  "VINCULO_PAREJA": [
+   "Ex conviviente",
+   "Conviviente",
+   "Cónyuge",
+   "Ex enamorado/a",
+   "Enamorado/a",
+   "Progenitor/a de su hijo/a (sin convivencia con la pareja)",
+   "Ex cónyuge",
+   "Ex novio/a",
+   "Novio/a",
+   "Otro tipo de relación sexo-afectiva"
+  ],
+  "VINCULO_FAMILIAR": [
+   "Padre/Madre",
+   "Padrastro/Madrastra",
+   "Hermano/a",
+   "Hijo/a",
+   "Tío/a",
+   "Cuñado/a",
+   "Primo/a",
+   "Sobrino/a",
+   "Yerno/Nuera",
+   "Abuelo/a",
+   "Otro familiar",
+   "Suegro/a",
+   "Hermanastro/a",
+   "Tío/a-abuelo/a",
+   "Nieto/a",
+   "Hijastro/a",
+   "Sobrino/a-nieto/a",
+   "Bisabuelo/a",
+   "Bisnieto/a"
+  ],
+  "SIN_VINCULO": [
+   "Otro",
+   "Desconocido/a",
+   "Vecino/a",
+   "Docente",
+   "Compañero/a de estudios",
+   "Compañero/a de trabajo",
+   "Empleador/a de trabajo",
+   "Habita en el mismo hogar",
+   "Concuñado/a",
+   "Empleado/a de trabajo"
+  ],
+  "AGRESOR_VIVE_CASA_VICTIMA": [
+   "No",
+   "Si",
+   "Esporádicamente, va de vez en cuando"
+  ],
+  "AGRESOR_AREA_RESIDENCIA_DOMICILIO": [
+   "Urbano",
+   "Rural"
+  ],
+  "SEXO_AGRESOR": [
+   "Hombre",
+   "Mujer"
+  ],
+  "NIVEL_EDUCATIVO_AGRESOR": [
+   "Secundaria completa",
+   "Secundaria incompleta",
+   "Superior técnico completo",
+   "Superior universitario completo",
+   "Primaria completa",
+   "Primaria incompleta",
+   "Superior universitario incompleto",
+   "Superior técnico incompleto",
+   "Sin nivel",
+   "Maestría / Doctorado",
+   "Inicial",
+   "Básica especial"
+  ],
+  "TRABAJA_AGRESOR": [
+   "Si",
+   "No"
+  ],
+  "OCUPACION_AGRESOR": [
+   "Otra Ocupación",
+   "Conductor/a, Chofer, Taxista, Mototaxista",
+   "Campesino/a, Agricultor/a",
+   "El o la Albañil, Obrero/a de Construcción",
+   "Comerciante, Vendedor/a",
+   "Obrero/a, Operador/a",
+   "El o la Docente",
+   "Mecánico/a",
+   "Ingeniero/a",
+   "Policía PNP",
+   "Seguridad, Guardaespaldas, Guardia de Seguridad",
+   "Camarero/a, Barman, Mesero/a, Cocinero/a",
+   "Vendedor/a Ambulante",
+   "El o la Conserje, Portero/a, Guardián/a, Vigilante",
+   "Administrador/a",
+   "Técnico/a",
+   "Pescador/a",
+   "Abogado/a",
+   "Carpintero/a",
+   "El o la Electricista",
+   "El o la Maquinista, Operador/a de Maquinaria",
+   "Actor/Actriz, Artista, Director/a de Espectáculos, Coreógrafo/a, Modelo, Músico, Escenógrafo/a, Bailarines/as",
+   "Contador/a",
+   "Empresario/a Exportador/a o Empresario/a Importador/a",
+   "Médico, Cirujano/a",
+   "Corte y Confección de Ropa, Fabricante de Prendas",
+   "Pintor/a",
+   "Agrónomo/a, Agrólogo/a, Arboricultor/a, Agrimensor/a, Topógrafo/a, Geógrafo/a",
+   "Panadero/a, Pastelero/a",
+   "Cosmetólogo/a, Peluquero/a y Barbero",
+   "Cobrador/a",
+   "Ganadero/a",
+   "Constructor/a",
+   "Enfermero/a",
+   "Cargador/a",
+   "Repartidor/a",
+   "Transportista",
+   "Dentista, Odontólogo/a",
+   "Integrante de las Fuerzas Armadas",
+   "Secretario/a, El o la Recepcionista, El o la Telefonista",
+   "Servicio de Almacenamiento, Almacenero/a",
+   "Zapatero/a",
+   "Empleado/a del Hogar, Nana",
+   "Decorador/a, Dibujante, Publicista, Diseñador/a de Publicidad",
+   "Basurero/a, Barrendero/a",
+   "Cerrajero/a",
+   "Psicólogo/a, El o la Terapeuta",
+   "Arquitecto/a",
+   "Cajero/a",
+   "Jardinero/a",
+   "Artesano/a",
+   "Policía Municipal",
+   "Fotógrafo/a, Operador/a de Cámara, Cine y TV, Locutor/a de Radio y TV, El/la Guionista",
+   "Deportista Profesional, Atleta, Arbitro/a, Entrenador/a Deportivo/a",
+   "El o la Economista",
+   "Aeromozo/a, Azafata",
+   "El o la Agente de Turismo/Viajes",
+   "Gasfitero/a",
+   "Bacteriólogo/a, Farmacólogo/a, Biólogo/a, Científico/a",
+   "Veterinario/a, Zoólogo/a, Zootécnico/a",
+   "El o la Analista de Sistemas y Computación",
+   "El o la Contratista",
+   "Distribuidor/a",
+   "El o la Mayorista, Comercio al por mayor",
+   "Laboratorista (Técnico/a)",
+   "Transporte de Carga y/o Mudanza",
+   "Reparación de Automóviles, Pintor/a retocador/a",
+   "El o la Agente, Intermediario/a o Corredor/a de Inmobiliario",
+   "El o la Periodista",
+   "El o la Obstetra",
+   "Organizador/a de Eventos",
+   "Metalurgista",
+   "El o la Capataz",
+   "Avicultor/a",
+   "Reparador/a de aparatos electrodomésticos",
+   "El o la Cambista, Compra/Venta de Moneda",
+   "Tramitador/a",
+   "Nutricionista",
+   "Antropólogo/a, Arqueólogo/a y Etnólogo/a",
+   "El o la Agente, Intermediario/a o Corredor/a de Seguros",
+   "Asistente/a Social",
+   "Sociólogo/a",
+   "Actuario/a",
+   "El o la Intérprete, Traductor/a",
+   "Archivero/a",
+   "Aduanero/a, El o la Agente de Aduanas, El o la Inspector de Frontera",
+   "Productor/a de Cultivos extensivos",
+   "Quiropráctico/a, Kinesiterapeuta (Kinesiólogo/a)",
+   "Programador/a",
+   "Servicio de Alquiler de Videos y/o Equipos de sonido",
+   "Ensamblador/a",
+   "Visitador/a Médico/a",
+   "Servicio de Alquiler de Vehículos",
+   "Autor/a Literario/a, Escritor/a y Crítico/a",
+   "Piloto",
+   "Productor/a de Cine, Radio, Televisión, Teatro",
+   "Sacerdote, Monja",
+   "Tasador/a",
+   "Armador/a de Barco",
+   "Paramédico/a",
+   "Relacionista Público/a e Industrial",
+   "Escultor/a",
+   "Joyero/a y/o Platero/a, Orfebre",
+   "El o la Agente de Bolsa",
+   "Historiador/a",
+   "Liquidador/a, Reclamaciones/Seguros",
+   "Jockey",
+   "El o la Agente de Inmigración/Migración",
+   "Perito/a",
+   "Torero/a",
+   "Relojero/a",
+   "Cartero/a",
+   "Martillero/a, Subastador/a"
+  ],
+  "DISCAPACIDAD_AGRESOR": [
+   "No",
+   "Si"
+  ],
+  "DEPENDE_VICTIMA_FEMINICIDIO": [
+   "No",
+   "Si"
+  ],
+  "PRIMERA_VEZ_AGREDE": [
+   "No",
+   "Si"
+  ],
+  "FRECUENCIA_AGREDE": [
+   "Intermitente",
+   "Semanal",
+   "Diario",
+   "Mensual",
+   "Quincenal"
+  ],
+  "ESTADO_AGRESOR_U_A": [
+   "Sobrio/a",
+   "Efectos de alcohol",
+   "Efectos de drogas",
+   "Ambos (efectos de alcohol y drogas)"
+  ],
+  "ESTADO_AGRESOR_G": [
+   "Sobrio/a",
+   "Efectos de alcohol",
+   "Efectos de drogas",
+   "Ambos (efectos de alcohol y drogas)"
+  ],
+  "ESTADO_VICTIMA_U_A": [
+   "Sobrio/a",
+   "Efectos de alcohol",
+   "Efectos de drogas",
+   "Ambos (efectos de alcohol y drogas)"
+  ],
+  "ESTADO_VICTIMA_G": [
+   "Sobrio/a",
+   "Efectos de alcohol",
+   "Efectos de drogas",
+   "Ambos (efectos de alcohol y drogas)"
+  ],
+  "TRATAMIENTO_PSICOLOGICO": [
+   "Si"
+  ],
+  "TRATAMIENTO_PSIQUIATRICO": [
+   "Si"
+  ],
+  "ATENCION_MEDICA": [
+   "Si"
+  ],
+  "OTRO_TRATAMIENTO": [
+   "Si"
+  ],
+  "NINGUN_TRATAMIENTO": [
+   "Si"
+  ],
+  "CONTINUA_RECIBIENDO_TRATAMIENTO": [
+   "No",
+   "Si"
+  ],
+  "ANTECEDENTE_DESAPARICION": [
+   "No",
+   "Si"
+  ],
+  "FACTOR_AGRESOR_CONSUMO_ALCOHOL": [
+   "Si"
+  ],
+  "FACTOR_AGRESOR_CONSUME_DROGA": [
+   "Si"
+  ],
+  "FACTOR_VICTIMA_DISCAPACIDAD": [
+   "Si"
+  ],
+  "FACTOR_VICTIMA_ABUSO_CONSUMO_ALCOHOL": [
+   "Si"
+  ],
+  "FACTOR_VICTIMA_CONSUME_DROGAS": [
+   "Si"
+  ],
+  "VULNERABILIDAD_VICTIMA_LGBTI": [
+   "Si"
+  ],
+  "VULNERABILIDAD_VICTIMA_VIH": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_FAMILIA": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_AMIGOS": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_VECINOS": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_ASOCIACIONES": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_ORGANIZACIONES_CIVICAS": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_COMPAÑEROS_TRABAJO": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_OTRO": [
+   "Si"
+  ],
+  "VINCULO_AFECTIVO_NINGUNO": [
+   "Si"
+  ],
+  "INTERPUSO_DENUNCIA": [
+   "Si",
+   "No"
+  ],
+  "CUENTA_MEDIDAS_PROTECCION": [
+   "No",
+   "Si"
+  ],
+  "CUENTA_MEDIDAS_CAUTELARES": [
+   "No",
+   "Si"
+  ],
+  "REDES_FAM_SOC": [
+   "Si",
+   "No"
+  ]
+ }
+}
