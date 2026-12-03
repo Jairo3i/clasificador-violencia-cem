@@ -1,0 +1,4 @@
+Fuentes de la interfaz (licencia SIL Open Font License 1.1, https://openfontlicense.org):
+- Bricolage Grotesque, de Mathieu Triay.
+- Public Sans, de USWDS (U.S. Web Design System).
+Se usan los archivos del subconjunto latino publicados por Fontsource.
