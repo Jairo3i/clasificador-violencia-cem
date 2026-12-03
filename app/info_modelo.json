@@ -1,0 +1,118 @@
+{
+ "modelo": "Random Forest",
+ "clases": [
+  "Psicológica",
+  "Física",
+  "Sexual"
+ ],
+ "n_entrenamiento": 112818,
+ "n_prueba": 28205,
+ "n_variables": 99,
+ "prueba": {
+  "f1_macro": 0.7183,
+  "balanced_accuracy": 0.7188,
+  "accuracy": 0.6963
+ },
+ "f1_macro_cv": 0.7141,
+ "por_clase": {
+  "Psicológica": {
+   "precision": 0.6622,
+   "recall": 0.6857,
+   "f1-score": 0.6737,
+   "casos": 11733
+  },
+  "Física": {
+   "precision": 0.6498,
+   "recall": 0.6206,
+   "f1-score": 0.6348,
+   "casos": 10500
+  },
+  "Sexual": {
+   "precision": 0.8424,
+   "recall": 0.8503,
+   "f1-score": 0.8463,
+   "casos": 5972
+  }
+ },
+ "matriz_confusion": [
+  [
+   0.6857,
+   0.2671,
+   0.0472
+  ],
+  [
+   0.3417,
+   0.6206,
+   0.0377
+  ],
+  [
+   0.0864,
+   0.0633,
+   0.8503
+  ]
+ ],
+ "comparacion": [
+  {
+   "modelo": "Random Forest",
+   "f1_macro": 0.7072,
+   "desv": 0.0016
+  },
+  {
+   "modelo": "Regresión logística",
+   "f1_macro": 0.6898,
+   "desv": 0.003
+  },
+  {
+   "modelo": "Árbol de decisión",
+   "f1_macro": 0.6686,
+   "desv": 0.0025
+  },
+  {
+   "modelo": "Dummy (clase mayoritaria)",
+   "f1_macro": 0.1959,
+   "desv": 0.0
+  }
+ ],
+ "importancia": [
+  {
+   "variable": "VINCULO_FAMILIAR",
+   "caida": 0.0456
+  },
+  {
+   "variable": "SEXO_AGRESOR",
+   "caida": 0.0266
+  },
+  {
+   "variable": "VINCULO_PAREJA",
+   "caida": 0.0156
+  },
+  {
+   "variable": "EDAD_VICTIMA",
+   "caida": 0.0155
+  },
+  {
+   "variable": "ESTADO_AGRESOR_U_A",
+   "caida": 0.0151
+  },
+  {
+   "variable": "VINCULO_AGRESOR_VICTIMA",
+   "caida": 0.0126
+  },
+  {
+   "variable": "EDAD_AGRESOR",
+   "caida": 0.0097
+  },
+  {
+   "variable": "INFORMANTE",
+   "caida": 0.0085
+  },
+  {
+   "variable": "AGRESOR_VIVE_CASA_VICTIMA",
+   "caida": 0.0063
+  },
+  {
+   "variable": "ESTADO_VICTIMA_U_A",
+   "caida": 0.0043
+  }
+ ]
+}

@@ -14,7 +14,8 @@ Modelo final: Random Forest. F1-macro de 0.718 en el conjunto de prueba (28 205 
 
 | Carpeta o archivo | Qué tiene |
 |---|---|
-| `app/` | Aplicación web en Streamlit (`app.py`) y las opciones del formulario (`opciones.json`) |
+| `app/` | Aplicación web en Streamlit (`app.py`) y sus datos: opciones del formulario (`opciones.json`) y resultados del modelo (`info_modelo.json`) |
+| `.streamlit/` | Colores y fuentes de la aplicación (`config.toml`) |
 | `models/` | Modelo entrenado (`modelo_final.joblib`) |
 | `src/` | Código del proyecto: preparación, análisis exploratorio, preprocesamiento, modelado e informe |
 | `requirements.txt` | Librerías que necesita la aplicación |
