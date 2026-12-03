@@ -1,50 +1,58 @@
 <div class="cv" id="cv-raiz">
 
-  <!-- Barra fija con las secciones; el botón «Presentar» convierte la página en diapositivas -->
-  <nav class="cv-barra" aria-label="Secciones de la página">
+  <!-- Menú: cada opción es una página. Las flechas (aquí en celular, a los lados en computadora) pasan a la anterior o la siguiente. -->
+  <nav class="cv-barra" aria-label="Páginas">
     <div class="cv-barra-interior">
+      <button type="button" class="cv-mueve" data-vista-mover="-1" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
       <a class="cv-marca" href="#cv-inicio" data-ir="cv-inicio">Clasificador CEM 2025</a>
-      <div class="cv-enlaces">
+      <div class="cv-enlaces" id="cv-enlaces">
+        <a href="#cv-inicio" data-ir="cv-inicio">Inicio</a>
         <a href="#cv-datos" data-ir="cv-datos">Datos</a>
         <a href="#cv-como" data-ir="cv-como">Proceso</a>
-        <a href="#cv-probar" data-ir="cv-probar">Probar</a>
+        <a href="#cv-probar" data-ir="cv-probar">Probar un caso</a>
         <a href="#cv-dentro" data-ir="cv-dentro">Por dentro</a>
         <a href="#cv-resultados" data-ir="cv-resultados">Resultados</a>
         <a href="#cv-reto" data-ir="cv-reto">Reto</a>
         <a href="#cv-limites" data-ir="cv-limites">Límites</a>
       </div>
-      <button type="button" class="cv-presentar" id="cv-presentar" title="Muestra una sección por pantalla. Flechas para avanzar, Esc para salir.">Presentar</button>
+      <button type="button" class="cv-mueve" data-vista-mover="1" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
+    <div class="cv-progreso" aria-hidden="true"><i id="cv-progreso"></i></div>
   </nav>
 
-  <!-- ====================================================== portada -->
-  <header class="cv-portada cv-diapo" id="cv-inicio" data-titulo="Inicio">
-    <div class="cv-portada-interior">
-      <div class="cv-portada-texto">
-        <p class="cv-curso">Proyecto del curso Sistemas Inteligentes, UNMSM</p>
-        <h1>¿Qué tipo de violencia anticipa el contexto de un caso?</h1>
-        <p class="cv-entrada">Un modelo de Machine Learning aprendió de <span data-n="n_entrenamiento"></span> casos
-          atendidos en los Centros Emergencia Mujer del Perú en 2025. Con la edad, el vínculo con el agresor y el
-          historial de agresiones estima si la violencia fue psicológica, física o sexual.</p>
-        <div class="cv-acciones">
-          <a class="cv-boton cv-boton-claro" href="#cv-probar" data-ir="cv-probar">Probar un caso</a>
-          <a class="cv-boton cv-boton-borde" href="#cv-reto" data-ir="cv-reto">Jugar el reto</a>
+  <main class="cv-escenario" id="cv-escenario">
+    <!-- ====================================================== inicio -->
+    <section class="cv-vista cv-portada" id="cv-inicio" data-titulo="Inicio" aria-labelledby="cv-t-inicio">
+      <div class="cv-portada-interior">
+        <div class="cv-portada-texto">
+          <p class="cv-curso">Proyecto del curso Sistemas Inteligentes, UNMSM</p>
+          <h1 id="cv-t-inicio">¿Qué tipo de violencia anticipa el contexto de un caso?</h1>
+          <p class="cv-entrada">Un modelo de Machine Learning aprendió de <span data-n="n_entrenamiento"></span> casos
+            atendidos en los Centros Emergencia Mujer del Perú en 2025. Con la edad, el vínculo con el agresor y el
+            historial de agresiones estima si la violencia fue psicológica, física o sexual.</p>
         </div>
+        <figure class="cv-mosaico-caja">
+          <div class="cv-mosaico" id="cv-mosaico" role="img"></div>
+          <figcaption>
+            <p class="cv-mosaico-titulo">Los <span data-n="n_estudio"></span> casos del estudio</p>
+            <ul class="cv-mosaico-leyenda" id="cv-mosaico-leyenda"></ul>
+            <p class="cv-mosaico-nota">Cada cuadro representa unos <span id="cv-por-cuadro"></span> casos.</p>
+          </figcaption>
+        </figure>
       </div>
-      <figure class="cv-mosaico-caja">
-        <div class="cv-mosaico" id="cv-mosaico" role="img"></div>
-        <figcaption>
-          <p class="cv-mosaico-titulo">Los <span data-n="n_estudio"></span> casos del estudio</p>
-          <ul class="cv-mosaico-leyenda" id="cv-mosaico-leyenda"></ul>
-          <p class="cv-mosaico-nota">Cada cuadro representa unos <span id="cv-por-cuadro"></span> casos.</p>
-        </figcaption>
-      </figure>
-    </div>
-  </header>
+      <div class="cv-accesos" role="group" aria-label="Qué puedes hacer aquí">
+        <a href="#cv-datos" data-ir="cv-datos"><b>Explorar los datos</b><span>Cómo cambia el tipo de violencia según la edad, el vínculo y otras variables.</span></a>
+        <a href="#cv-como" data-ir="cv-como"><b>Ver el proceso</b><span>De los datos abiertos al modelo final, en ocho pasos.</span></a>
+        <a href="#cv-probar" data-ir="cv-probar"><b>Probar un caso</b><span>Arma un caso y mira qué estima el modelo y por qué.</span></a>
+        <a href="#cv-dentro" data-ir="cv-dentro"><b>Abrir el modelo</b><span>Los 150 árboles votando y las preguntas que hace cada uno.</span></a>
+        <a href="#cv-resultados" data-ir="cv-resultados"><b>Ver resultados</b><span>Cuánto acierta el modelo y dónde se confunde.</span></a>
+        <a href="#cv-reto" data-ir="cv-reto"><b>Jugar el reto</b><span>Diez casos reales: ¿aciertas más que el modelo?</span></a>
+      </div>
+      <p class="cv-pista-teclas">Cambia de página con el menú, con los botones de los lados o con las flechas ← → del teclado.</p>
+    </section>
 
-  <main>
     <!-- ====================================================== explorar los datos -->
-    <section class="cv-seccion cv-diapo" id="cv-datos" data-titulo="Los datos" aria-labelledby="cv-t-datos">
+    <section class="cv-seccion cv-vista" id="cv-datos" data-titulo="Los datos" aria-labelledby="cv-t-datos">
       <div class="cv-cabecera">
         <h2 id="cv-t-datos">Qué muestran los datos</h2>
         <p>Antes de entrenar un modelo conviene mirar los datos. Elige una variable y mira cómo cambia el tipo de
@@ -73,14 +81,18 @@
     </section>
 
     <!-- ====================================================== cómo se hizo -->
-    <section class="cv-seccion cv-tinte cv-diapo" id="cv-como" data-titulo="Proceso" aria-labelledby="cv-t-como">
+    <section class="cv-seccion cv-tinte cv-vista" id="cv-como" data-titulo="Proceso" aria-labelledby="cv-t-como">
       <div class="cv-cabecera">
         <h2 id="cv-t-como">Cómo se hizo</h2>
         <p>El modelo aprendió de casos en los que ya se conocía el tipo de violencia: es <strong>aprendizaje
           supervisado</strong>. Como la respuesta es una categoría con tres opciones, es un problema de
           <strong>clasificación multiclase</strong>.</p>
       </div>
-      <ol class="cv-pasos">
+      <div class="cv-pestanas" role="tablist" aria-label="Cómo se hizo">
+        <button type="button" role="tab" data-grupo="como" data-pestana="pasos" aria-selected="true">Los ocho pasos</button>
+        <button type="button" role="tab" data-grupo="como" data-pestana="ideas" aria-selected="false">Conceptos clave</button>
+      </div>
+      <ol class="cv-pasos" data-grupo="como" data-panel="pasos">
         <li><h3>Datos</h3><p>Registro de casos de los CEM de 2025: 169 536 filas y 168 columnas, de la Plataforma
           Nacional de Datos Abiertos.</p></li>
         <li><h3>Limpieza</h3><p>Se quitan 391 filas repetidas y se trabaja con los casos de mujeres y tres tipos de
@@ -100,47 +112,53 @@
           que nunca vio.</p></li>
       </ol>
 
-      <div class="cv-ideas">
-        <details open>
-          <summary>¿Qué es un Random Forest?</summary>
+      <div class="cv-ideas" data-grupo="como" data-panel="ideas" hidden>
+        <article>
+          <h3>¿Qué es un Random Forest?</h3>
           <p>Son 150 árboles de decisión. Cada árbol hace preguntas del tipo «¿la víctima tiene 17 años o menos?» y
             llega a una respuesta. Cada uno se entrena con una muestra distinta de casos y de variables, y el
             resultado final es el promedio de lo que opinan todos. Así se equivoca menos que un solo árbol. En
-            «Por dentro» se ven los 150 árboles trabajando.</p>
-        </details>
-        <details>
-          <summary>¿Por qué se quitan variables que ayudarían a acertar?</summary>
+            la página «Por dentro» se ven los 150 árboles trabajando.</p>
+        </article>
+        <article>
+          <h3>¿Por qué se quitan variables que ayudarían a acertar?</h3>
           <p>Porque sería hacer trampa. Si el modelo ve la casilla «violación», acierta que la violencia es sexual
             sin aprender nada. A eso se le llama fuga de información. El objetivo es anticipar el tipo de violencia
             solo con el contexto del caso.</p>
-        </details>
-        <details>
-          <summary>¿Qué es el F1-macro?</summary>
+        </article>
+        <article>
+          <h3>¿Qué es el F1-macro?</h3>
           <p>Es la nota del modelo, de 0 a 1. Para cada tipo de violencia combina dos preguntas: cuántos casos reales
             reconoce y cuántas veces acierta cuando lo predice. Luego promedia los tres tipos por igual, para que
             el menos frecuente (sexual) pese lo mismo que los otros.</p>
-        </details>
-        <details>
-          <summary>¿De dónde sale la explicación de cada caso?</summary>
+        </article>
+        <article>
+          <h3>¿De dónde sale la explicación de cada caso?</h3>
           <p>De volver a preguntarle al modelo. Para cada respuesta de la ficha se calcula cuánto cambiaría la
             probabilidad si esa respuesta fuera la más frecuente en los datos y las demás quedaran igual.</p>
-        </details>
+        </article>
       </div>
     </section>
 
     <!-- ====================================================== probar un caso -->
-    <section class="cv-seccion cv-probar cv-diapo" id="cv-probar" data-titulo="Probar un caso" aria-labelledby="cv-t-probar">
+    <section class="cv-seccion cv-probar cv-vista" id="cv-probar" data-titulo="Probar un caso" aria-labelledby="cv-t-probar">
       <div class="cv-cabecera">
         <h2 id="cv-t-probar">Probar un caso</h2>
-        <p>Cambia las respuestas de la ficha y el resultado se actualiza solo. Para empezar rápido, carga un ejemplo.
-          Si fijas un caso, puedes cambiar respuestas y comparar.</p>
+        <p>Carga un ejemplo o cambia las respuestas de la ficha: el resultado se actualiza solo. A la derecha puedes ver
+          las probabilidades, por qué sale ese resultado y cómo cambia con la edad.</p>
       </div>
       <div class="cv-ejemplos" id="cv-ejemplos" role="group" aria-label="Casos de ejemplo"></div>
 
       <div class="cv-dos">
         <form class="cv-ficha" id="cv-ficha" aria-label="Ficha del caso">
-          <fieldset>
-            <legend><span class="cv-num">1</span>Víctima</legend>
+          <div class="cv-pestanas" role="tablist" aria-label="Partes de la ficha">
+            <button type="button" role="tab" data-grupo="ficha" data-pestana="victima" aria-selected="true">Víctima</button>
+            <button type="button" role="tab" data-grupo="ficha" data-pestana="agresor" aria-selected="false">Agresor</button>
+            <button type="button" role="tab" data-grupo="ficha" data-pestana="vinculo" aria-selected="false">Vínculo</button>
+            <button type="button" role="tab" data-grupo="ficha" data-pestana="historial" aria-selected="false">Historial</button>
+          </div>
+          <fieldset data-grupo="ficha" data-panel="victima">
+            <legend class="cv-oculto">Víctima</legend>
             <div class="cv-rejilla">
               <div class="cv-campo">
                 <label for="cv-edad_v">Edad de la víctima</label>
@@ -162,8 +180,8 @@
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend><span class="cv-num">2</span>Agresor</legend>
+          <fieldset data-grupo="ficha" data-panel="agresor" hidden>
+            <legend class="cv-oculto">Agresor</legend>
             <div class="cv-rejilla">
               <div class="cv-campo">
                 <span class="cv-etiqueta" id="cv-l-sexo_a">Sexo del agresor</span>
@@ -180,8 +198,8 @@
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend><span class="cv-num">3</span>Vínculo entre ambos</legend>
+          <fieldset data-grupo="ficha" data-panel="vinculo" hidden>
+            <legend class="cv-oculto">Vínculo entre ambos</legend>
             <div class="cv-rejilla">
               <div class="cv-campo cv-ancho">
                 <span class="cv-etiqueta" id="cv-l-vinculo">Tipo de vínculo</span>
@@ -198,8 +216,8 @@
             </div>
           </fieldset>
 
-          <fieldset>
-            <legend><span class="cv-num">4</span>Historial de agresiones</legend>
+          <fieldset data-grupo="ficha" data-panel="historial" hidden>
+            <legend class="cv-oculto">Historial de agresiones</legend>
             <div class="cv-rejilla">
               <div class="cv-campo cv-ancho">
                 <span class="cv-etiqueta" id="cv-l-primera">¿Es la primera vez que la agrede?</span>
@@ -215,6 +233,10 @@
               </div>
             </div>
           </fieldset>
+          <div class="cv-caso-resumen">
+            <h3>El caso completo</h3>
+            <dl id="cv-caso-resumen"></dl>
+          </div>
         </form>
 
         <div class="cv-lectura" id="cv-lectura" aria-live="polite">
@@ -223,6 +245,12 @@
             <p class="cv-veredicto-texto" id="cv-veredicto"></p>
             <p class="cv-frase" id="cv-frase"></p>
           </div>
+          <div class="cv-pestanas cv-pestanas-chicas" role="tablist" aria-label="Detalle del resultado">
+            <button type="button" role="tab" data-grupo="caso" data-pestana="prob" aria-selected="true">Probabilidades</button>
+            <button type="button" role="tab" data-grupo="caso" data-pestana="porque" aria-selected="false">Por qué</button>
+            <button type="button" role="tab" data-grupo="caso" data-pestana="edad" aria-selected="false">Según la edad</button>
+          </div>
+          <div data-grupo="caso" data-panel="prob">
           <div class="cv-barras" id="cv-barras" role="img"></div>
           <p class="cv-aviso" id="cv-aviso" hidden></p>
           <p class="cv-nota" id="cv-acierto"></p>
@@ -232,10 +260,14 @@
             <div class="cv-comparacion" id="cv-comparacion" hidden></div>
           </div>
 
+          </div>
+          <div data-grupo="caso" data-panel="porque" hidden>
           <h3>Qué respuestas pesan más</h3>
           <div class="cv-pesos" id="cv-pesos"></div>
           <p class="cv-nota" id="cv-pesos-nota"></p>
 
+          </div>
+          <div data-grupo="caso" data-panel="edad" hidden>
           <h3>Cómo cambia con la edad de la víctima</h3>
           <div class="cv-curva-caja">
             <svg class="cv-curva" id="cv-curva" viewBox="0 0 520 250" role="img"></svg>
@@ -243,6 +275,7 @@
           </div>
           <p class="cv-nota">Probabilidad de cada tipo al recorrer la edad de 0 a 90 años, con las demás respuestas
             iguales. La línea vertical marca la edad elegida.</p>
+          </div>
         </div>
       </div>
       <p class="cv-descargo">Demostración académica. No sirve para decidir casos reales ni reemplaza la evaluación de
@@ -250,7 +283,7 @@
     </section>
 
     <!-- ====================================================== por dentro del modelo -->
-    <section class="cv-seccion cv-tinte cv-diapo" id="cv-dentro" data-titulo="Por dentro" aria-labelledby="cv-t-dentro">
+    <section class="cv-seccion cv-tinte cv-vista" id="cv-dentro" data-titulo="Por dentro" aria-labelledby="cv-t-dentro">
       <div class="cv-cabecera">
         <h2 id="cv-t-dentro">Por dentro del modelo</h2>
         <p>El Random Forest no es una caja negra: son 150 árboles de decisión que opinan sobre el mismo caso. Aquí se
@@ -300,7 +333,7 @@
     </section>
 
     <!-- ====================================================== resultados -->
-    <section class="cv-seccion cv-diapo" id="cv-resultados" data-titulo="Resultados" aria-labelledby="cv-t-resultados">
+    <section class="cv-seccion cv-vista" id="cv-resultados" data-titulo="Resultados" aria-labelledby="cv-t-resultados">
       <div class="cv-cabecera">
         <h2 id="cv-t-resultados">Cómo rinde el modelo</h2>
         <p>Estas cifras salen de los <span data-n="n_prueba"></span> casos de prueba, que el modelo no vio durante el
@@ -308,38 +341,40 @@
       </div>
       <dl class="cv-cifras" id="cv-cifras"></dl>
 
-      <div class="cv-graficos">
-        <figure class="cv-grafico cv-matriz-caja">
-          <figcaption><h3>Matriz de confusión</h3>
-            <p>Cada celda cuenta los casos de prueba según su tipo real (fila) y lo que predijo el modelo (columna).
-              La diagonal son los aciertos. Toca una celda para leerla.</p></figcaption>
+      <div class="cv-pestanas" role="tablist" aria-label="Resultados del modelo">
+        <button type="button" role="tab" data-grupo="res" data-pestana="matriz" aria-selected="true">Matriz de confusión</button>
+        <button type="button" role="tab" data-grupo="res" data-pestana="tipo" aria-selected="false">Por tipo de violencia</button>
+        <button type="button" role="tab" data-grupo="res" data-pestana="modelos" aria-selected="false">Comparación de modelos</button>
+        <button type="button" role="tab" data-grupo="res" data-pestana="variables" aria-selected="false">Variables que más usa</button>
+      </div>
+      <div class="cv-paneles">
+        <figure class="cv-grafico" data-grupo="res" data-panel="matriz">
+          <figcaption><p>Cada celda cuenta los casos de prueba según su tipo real (fila) y lo que predijo el modelo (columna).
+            La diagonal son los aciertos. Toca una celda para leerla.</p></figcaption>
           <div class="cv-matriz-dos">
             <div class="cv-matriz" id="cv-matriz"></div>
             <div class="cv-lectura-celda" id="cv-celda" aria-live="polite"></div>
           </div>
         </figure>
-        <figure class="cv-grafico">
-          <figcaption><h3>Por tipo de violencia</h3>
-            <p>De los casos reales de cada tipo, cuántos reconoce, y cuántas veces acierta cuando lo predice.</p></figcaption>
+        <figure class="cv-grafico cv-panel-medio" data-grupo="res" data-panel="tipo" hidden>
+          <figcaption><p>De los casos reales de cada tipo, cuántos reconoce, y cuántas veces acierta cuando lo predice.</p></figcaption>
           <div id="cv-por-clase"></div>
           <p class="cv-nota">La violencia sexual es la que mejor distingue: su contexto (edad, tipo de agresor) es más
             particular. Física y psicológica se parecen más entre sí.</p>
         </figure>
-        <figure class="cv-grafico">
-          <figcaption><h3>Comparación de modelos</h3>
-            <p>F1-macro en validación cruzada. Se eligió el Random Forest.</p></figcaption>
+        <figure class="cv-grafico cv-panel-medio" data-grupo="res" data-panel="modelos" hidden>
+          <figcaption><p>F1-macro en validación cruzada. Se eligió el Random Forest.</p></figcaption>
           <div id="cv-modelos"></div>
         </figure>
-        <figure class="cv-grafico cv-ancho-total">
-          <figcaption><h3>Variables que más usa</h3>
-            <p>Cuánto baja el F1-macro si se desordena cada variable (importancia por permutación).</p></figcaption>
+        <figure class="cv-grafico cv-panel-medio" data-grupo="res" data-panel="variables" hidden>
+          <figcaption><p>Cuánto baja el F1-macro si se desordena cada variable (importancia por permutación).</p></figcaption>
           <div id="cv-importancia"></div>
         </figure>
       </div>
     </section>
 
     <!-- ====================================================== reto -->
-    <section class="cv-seccion cv-reto cv-diapo" id="cv-reto" data-titulo="Reto" aria-labelledby="cv-t-reto">
+    <section class="cv-seccion cv-reto cv-vista" id="cv-reto" data-titulo="Reto" aria-labelledby="cv-t-reto">
       <div class="cv-cabecera">
         <h2 id="cv-t-reto">Reto: ¿tú o el modelo?</h2>
         <p>Diez casos reales del conjunto de prueba, que ni tú ni el modelo vieron antes. Lee la ficha, elige el tipo de
@@ -367,7 +402,7 @@
     </section>
 
     <!-- ====================================================== datos y límites -->
-    <section class="cv-seccion cv-tinte cv-diapo" id="cv-limites" data-titulo="Límites" aria-labelledby="cv-t-limites">
+    <section class="cv-seccion cv-tinte cv-vista" id="cv-limites" data-titulo="Límites" aria-labelledby="cv-t-limites">
       <div class="cv-cabecera">
         <h2 id="cv-t-limites">Datos y límites</h2>
       </div>
@@ -404,24 +439,16 @@
         <p class="cv-recuadro cv-ayuda-linea"><strong>Si tú o alguien que conoces vive una situación de
           violencia:</strong> la Línea 100 del MIMP orienta de forma gratuita, las 24 horas, todos los días.</p>
       </div>
+      <p class="cv-pie">Trabajo del curso Sistemas Inteligentes, Universidad Nacional Mayor de San Marcos.
+        Código en <a href="https://github.com/Jairo3i/clasificador-violencia-cem" target="_blank" rel="noopener">GitHub</a>.</p>
     </section>
   </main>
 
+  <button type="button" class="cv-lado cv-lado-izq" id="cv-lado-izq" data-vista-mover="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="cv-lado cv-lado-der" id="cv-lado-der" data-vista-mover="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+
   <button type="button" class="cv-resumen" id="cv-resumen" data-ir="cv-lectura" hidden>
     <span class="cv-resumen-tipo"><i class="cv-punto"></i><span id="cv-resumen-texto"></span></span>
-    <span class="cv-resumen-ir">Ver la explicación</span>
+    <span class="cv-resumen-ir">Ver el resultado</span>
   </button>
-
-  <!-- Controles del modo presentación -->
-  <div class="cv-control-diapo" id="cv-control-diapo" hidden>
-    <button type="button" data-diapo="-1" aria-label="Diapositiva anterior">‹</button>
-    <span id="cv-diapo-n" aria-live="polite"></span>
-    <button type="button" data-diapo="1" aria-label="Diapositiva siguiente">›</button>
-    <button type="button" data-diapo="salir">Salir</button>
-  </div>
-
-  <footer class="cv-pie">
-    <p>Trabajo del curso Sistemas Inteligentes, Universidad Nacional Mayor de San Marcos.
-      Código en <a href="https://github.com/Jairo3i/clasificador-violencia-cem" target="_blank" rel="noopener">GitHub</a>.</p>
-  </footer>
 </div>

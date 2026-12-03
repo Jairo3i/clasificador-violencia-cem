@@ -2,8 +2,11 @@
 // La página manda a Python dos cosas con setStateValue: las respuestas de la ficha ("respuestas") y el árbol
 // elegido en «Por dentro» ("arbol"). Python devuelve en `data` la predicción, la explicación, la curva por
 // edad, el voto de los 150 árboles y el camino del caso dentro del árbol elegido.
-// Lo demás (explorar los datos, el reto, la matriz de confusión, el modo presentación) funciona aquí mismo,
-// con datos que Python ya calculó.
+// Lo demás (cambiar de página, las pestañas, explorar los datos, el reto, la matriz de confusión) funciona
+// aquí mismo, con datos que Python ya calculó.
+//
+// La página es un sitio de varias pantallas: cada <section class="cv-vista"> es una página y solo se ve una
+// a la vez. Se cambia con el menú, con las flechas de los lados, con el teclado o deslizando el dedo.
 
 const ESTADOS = new WeakMap()   // un estado por cada lugar donde se monta la página
 
@@ -171,18 +174,24 @@ function prepararUnaVez(raiz, data, e) {
 
   prepararCurva(raiz, e)
   prepararReto(raiz, data, e)
-  prepararPresentacion(raiz, e)
+  prepararVistas(raiz, e)
 }
 
 function alHacerClic(raiz, e, ev) {
   const t = ev.target
   const ir = t.closest("[data-ir]")
-  if (ir) {
+  if (ir) {   // lleva a una página, o a una parte de ella
     ev.preventDefault()
-    if (e.presentando) salirPresentacion(raiz, e)
-    raiz.querySelector("#" + ir.dataset.ir)?.scrollIntoView({ behavior: sinMovimiento() ? "auto" : "smooth", block: "start" })
+    const destino = raiz.querySelector("#" + ir.dataset.ir)
+    if (destino) irA(raiz, e, e.vistas.indexOf(destino.closest(".cv-vista")), destino)
     return
   }
+  const vista = t.closest("[data-vista]")
+  if (vista) { irA(raiz, e, Number(vista.dataset.vista)); return }
+  const moverVista = t.closest("[data-vista-mover]")
+  if (moverVista) { irA(raiz, e, e.vista + Number(moverVista.dataset.vistaMover)); return }
+  const pestana = t.closest("[data-pestana]")
+  if (pestana) { abrirPestana(raiz, pestana.dataset.grupo, pestana.dataset.pestana); return }
   const ejemplo = t.closest("[data-ejemplo]")
   if (ejemplo) {
     const i = Number(ejemplo.dataset.ejemplo)
@@ -224,16 +233,10 @@ function alHacerClic(raiz, e, ev) {
   if (adivina) { responderReto(raiz, e, adivina.dataset.adivina); return }
   if (t.closest("#cv-reto-siguiente")) { siguienteReto(raiz, e); return }
   if (t.closest("#cv-reto-otra")) { nuevaRonda(raiz, e); return }
-
-  if (t.closest("#cv-presentar")) { entrarPresentacion(raiz, e); return }
-  const diapo = t.closest("[data-diapo]")
-  if (diapo) {
-    if (diapo.dataset.diapo === "salir") salirPresentacion(raiz, e)
-    else mostrarDiapo(raiz, e, e.diapo + Number(diapo.dataset.diapo))
-  }
 }
 
-// Barra fija en celular, enlace activo del menú
+// En celular el resultado queda debajo de la ficha: mientras se responde, una barra fija muestra el tipo
+// estimado y lleva al resultado.
 function prepararObservadores(raiz, e) {
   if (!("IntersectionObserver" in window)) return
   const ficha = raiz.querySelector("#cv-ficha")
@@ -242,25 +245,127 @@ function prepararObservadores(raiz, e) {
   const visto = { ficha: false, lectura: false }
   const vigia = new IntersectionObserver((entradas) => {
     entradas.forEach((en) => { visto[en.target === ficha ? "ficha" : "lectura"] = en.isIntersecting })
-    resumen.hidden = e.presentando || !(visto.ficha && !visto.lectura)
+    resumen.hidden = !(visto.ficha && !visto.lectura)
   }, { threshold: 0.02 })
   vigia.observe(ficha)
   vigia.observe(lectura)
+}
 
-  const enlaces = new Map([...raiz.querySelectorAll(".cv-enlaces a")].map((a) => [a.dataset.ir, a]))
-  new IntersectionObserver((entradas) => {
-    entradas.forEach((en) => {
-      if (!en.isIntersecting) return
-      enlaces.forEach((a, id) => a.toggleAttribute("aria-current", id === en.target.id))
-    })
-  }, { rootMargin: "-45% 0px -50% 0px" }).observe(raiz.querySelector("#cv-inicio"))
-  raiz.querySelectorAll("main > section").forEach((s) => {
-    new IntersectionObserver((entradas) => {
-      entradas.forEach((en) => {
-        if (en.isIntersecting) enlaces.forEach((a, id) => a.toggleAttribute("aria-current", id === s.id))
-      })
-    }, { rootMargin: "-45% 0px -50% 0px" }).observe(s)
+// ------------------------------------------------------------------ páginas
+function prepararVistas(raiz, e) {
+  e.vistas = [...raiz.querySelectorAll(".cv-vista")]
+  e.vista = 0
+  const titulos = e.vistas.map((v) => v.dataset.titulo)
+  const ultima = e.vistas.length - 1
+  e.vistas.forEach((v, i) => {
+    v.hidden = i !== 0
+    v.tabIndex = -1
+    if (i === 0) return   // el inicio ya tiene sus accesos
+    const anterior = `<button type="button" class="cv-boton cv-boton-linea" data-vista="${i - 1}">Anterior: ${esc(titulos[i - 1])}</button>`
+    const siguiente = i < ultima
+      ? `<button type="button" class="cv-boton cv-boton-lleno" data-vista="${i + 1}">Siguiente: ${esc(titulos[i + 1])}</button>`
+      : `<button type="button" class="cv-boton cv-boton-lleno" data-vista="0">Volver al inicio</button>`
+    v.insertAdjacentHTML("beforeend", `<nav class="cv-sigue" aria-label="Cambiar de página">${anterior}${siguiente}</nav>`)
   })
+
+  // Teclado: flechas izquierda y derecha (salvo dentro de un control que ya las usa)
+  if (window.__cvTeclas) window.removeEventListener("keydown", window.__cvTeclas)
+  window.__cvTeclas = (ev) => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.target.closest?.("input, select, textarea")) return
+    if (ev.key === "ArrowRight") { ev.preventDefault(); irA(raiz, e, e.vista + 1) }
+    else if (ev.key === "ArrowLeft") { ev.preventDefault(); irA(raiz, e, e.vista - 1) }
+  }
+  window.addEventListener("keydown", window.__cvTeclas)
+
+  // Pantallas táctiles: deslizar el dedo hacia los lados
+  const escenario = raiz.querySelector("#cv-escenario")
+  let inicio = null
+  escenario.ontouchstart = (ev) => {
+    const d = ev.touches[0]
+    inicio = ev.touches.length === 1 && !usaGestoHorizontal(ev.target, escenario) ? { x: d.clientX, y: d.clientY, t: Date.now() } : null
+  }
+  escenario.ontouchend = (ev) => {
+    if (!inicio) return
+    const d = ev.changedTouches[0]
+    const dx = d.clientX - inicio.x
+    const dy = d.clientY - inicio.y
+    if (Math.abs(dx) > 70 && Math.abs(dx) > 2.2 * Math.abs(dy) && Date.now() - inicio.t < 700) irA(raiz, e, e.vista + (dx < 0 ? 1 : -1))
+    inicio = null
+  }
+  pintarMenu(raiz, e)
+}
+
+// Controles que ya usan el movimiento horizontal del dedo (deslizadores, la curva, zonas con desplazamiento)
+function usaGestoHorizontal(el, tope) {
+  for (; el && el !== tope; el = el.parentElement) {
+    if (el.matches('input[type="range"], select, .cv-curva-caja, .cv-enlaces')) return true
+    if (el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true
+  }
+  return false
+}
+
+function irA(raiz, e, i, destino) {
+  i = Math.max(0, Math.min(e.vistas.length - 1, i))
+  const previa = e.vista
+  if (i !== previa) {
+    const sentido = i > previa ? 1 : -1
+    const sale = e.vistas[previa]
+    const entra = e.vistas[i]
+    e.vista = i
+    e.animaciones?.forEach((a) => a.cancel())
+    e.vistas.forEach((v, k) => { v.hidden = !(k === previa || k === i); v.classList.toggle("cv-encima", k === i) })
+    entra.scrollTop = 0
+    const terminar = () => {
+      e.vistas.forEach((v, k) => { v.hidden = k !== e.vista; v.classList.remove("cv-encima") })
+      e.animaciones?.forEach((a) => a.cancel())
+      e.animaciones = null
+    }
+    if (!sinMovimiento() && entra.animate) {   // la página nueva entra desde el lado hacia el que se avanza
+      const a1 = sale.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-sentido * 14}%)`, opacity: 0 }],
+        { duration: 300, easing: "ease-in", fill: "forwards" })
+      const a2 = entra.animate([{ transform: `translateX(${sentido * 100}%)` }, { transform: "none" }],
+        { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" })
+      e.animaciones = [a1, a2]
+      a2.onfinish = terminar
+    } else terminar()
+    pintarMenu(raiz, e)
+    entra.focus({ preventScroll: true })
+  }
+  if (destino && destino !== e.vistas[i]) {
+    destino.scrollIntoView({ behavior: i === previa && !sinMovimiento() ? "smooth" : "auto", block: "start" })
+  }
+}
+
+function pintarMenu(raiz, e) {
+  const i = e.vista
+  const ultima = e.vistas.length - 1
+  const id = e.vistas[i].id
+  const enlaces = raiz.querySelector("#cv-enlaces")
+  enlaces.querySelectorAll("a").forEach((a) => {
+    const activo = a.dataset.ir === id
+    a.toggleAttribute("aria-current", activo)
+    if (activo && enlaces.scrollWidth > enlaces.clientWidth) {   // en celular el menú se desplaza: deja a la vista la página actual
+      enlaces.scrollTo({ left: a.offsetLeft - (enlaces.clientWidth - a.offsetWidth) / 2, behavior: sinMovimiento() ? "auto" : "smooth" })
+    }
+  })
+  raiz.querySelector("#cv-progreso").style.width = `${((i + 1) / e.vistas.length) * 100}%`
+  raiz.querySelectorAll("[data-vista-mover]").forEach((b) => {
+    const paso = Number(b.dataset.vistaMover)
+    const k = i + paso
+    const hay = k >= 0 && k <= ultima
+    if (b.classList.contains("cv-lado")) b.hidden = !hay
+    else b.disabled = !hay
+    if (hay) {
+      const texto = `${paso > 0 ? "Página siguiente" : "Página anterior"}: ${e.vistas[k].dataset.titulo}`
+      b.title = texto
+      b.setAttribute("aria-label", texto)
+    }
+  })
+}
+
+function abrirPestana(raiz, grupo, id) {
+  raiz.querySelectorAll(`[data-pestana][data-grupo="${grupo}"]`).forEach((b) => b.setAttribute("aria-selected", String(b.dataset.pestana === id)))
+  raiz.querySelectorAll(`[data-panel][data-grupo="${grupo}"]`).forEach((p) => { p.hidden = p.dataset.panel !== id })
 }
 
 const opcionesHtml = (lista) => lista.map((o) => `<option value="${esc(o.valor)}">${esc(o.texto)}</option>`).join("")
@@ -314,14 +419,14 @@ function pintarExplorar(raiz, data, e) {
   const todos = clases.map((_, k) => v.categorias.reduce((s, c) => s + c.conteos[k], 0))
   const filasExp = [{ nombre: "Todos", conteos: todos, todos: true }, ...v.categorias]
   const maxN = Math.max(...v.categorias.map((c) => c.conteos.reduce((a, b) => a + b, 0)))
-  const angosto = raiz.querySelector("#cv-exp-barras").clientWidth < 420   // en pantallas chicas solo se rotulan tramos anchos
+  const angosto = window.innerWidth < 640   // en pantallas chicas solo se rotulan los tramos anchos
   raiz.querySelector("#cv-exp-barras").innerHTML = filasExp.map((f) => {
     const n = f.conteos.reduce((a, b) => a + b, 0)
     const largo = e.modo === "pct" || f.todos ? 100 : (n / maxN) * 100
     const tramos = f.conteos.map((c, k) => {
       const p = (c / n) * 100
       const texto = e.modo === "pct" ? pct0(p) : miles(c)
-      const cabe = e.modo === "pct" ? p >= (angosto ? 17 : 9) : (c / maxN) * 100 >= (angosto ? 24 : 11)
+      const cabe = e.modo === "pct" ? p >= (angosto ? 23 : 9) : (c / maxN) * 100 >= (angosto ? 24 : 11)
       return `<span class="cv-c${k}" style="flex:${c} 1 0" title="${esc(f.nombre)} · ${esc(clases[k])}: ${miles(c)} casos (${pct(p)})">${cabe ? texto : ""}</span>`
     }).join("")
     return `<div class="cv-exp-fila${f.todos ? " cv-exp-todos" : ""}"><span class="cv-exp-nombre">${esc(f.nombre)}</span>` +
@@ -443,6 +548,10 @@ function pintarFicha(raiz, data, e) {
   })
   // La ficha solo registra frecuencia y estado habitual cuando ya hubo agresiones antes
   raiz.querySelectorAll("[data-si-previas]").forEach((el) => { el.hidden = r.primera === "Si" })
+  // Resumen del caso completo, siempre a la vista aunque la ficha esté repartida en pestañas
+  raiz.querySelector("#cv-caso-resumen").innerHTML = CAMPOS
+    .filter(([clave]) => !((clave === "frecuencia" || clave === "estado_g") && r.primera === "Si"))
+    .map(([clave, nombre]) => `<div><dt>${esc(nombre)}</dt><dd>${esc(textoCampo(data, r, clave))}</dd></div>`).join("")
   // Marca el ejemplo que coincide con las respuestas actuales
   const actual = firma(r, data)
   raiz.querySelectorAll("[data-ejemplo]").forEach((b) => {
@@ -777,58 +886,4 @@ function siguienteReto(raiz, e) {
     `pesa mucho: por eso los modelos se evalúan con miles.</p>` +
     `<button type="button" class="cv-boton cv-boton-claro" id="cv-reto-otra">Jugar otra ronda</button>`
   final.hidden = false
-}
-
-// ------------------------------------------------------------------ modo presentación
-function prepararPresentacion(raiz, e) {
-  e.diapos = [...raiz.querySelectorAll(".cv-diapo")]
-  if (window.__cvTeclas) window.removeEventListener("keydown", window.__cvTeclas)
-  window.__cvTeclas = (ev) => {
-    if (!e.presentando) return
-    if (ev.target.closest?.("input, select, textarea")) return
-    if (["ArrowRight", "PageDown"].includes(ev.key)) { ev.preventDefault(); mostrarDiapo(raiz, e, e.diapo + 1) }
-    else if (["ArrowLeft", "PageUp"].includes(ev.key)) { ev.preventDefault(); mostrarDiapo(raiz, e, e.diapo - 1) }
-    else if (ev.key === "Escape") salirPresentacion(raiz, e)
-  }
-  window.addEventListener("keydown", window.__cvTeclas)
-  document.onfullscreenchange = () => {
-    if (!document.fullscreenElement && e.presentando && e.pantallaCompleta) salirPresentacion(raiz, e)
-  }
-}
-
-function entrarPresentacion(raiz, e) {
-  // Empieza en la sección que se está viendo
-  let actual = 0
-  e.diapos.forEach((d, i) => { if (d.getBoundingClientRect().top < window.innerHeight * 0.4) actual = i })
-  e.presentando = true
-  raiz.classList.add("cv-presentando")
-  raiz.querySelector("#cv-control-diapo").hidden = false
-  e.pantallaCompleta = false
-  if (raiz.requestFullscreen) {
-    raiz.requestFullscreen().then(() => { e.pantallaCompleta = true }).catch(() => {})
-  }
-  mostrarDiapo(raiz, e, actual)
-}
-
-function mostrarDiapo(raiz, e, i) {
-  i = Math.max(0, Math.min(e.diapos.length - 1, i))
-  e.diapo = i
-  e.diapos.forEach((d, k) => d.classList.toggle("cv-diapo-activa", k === i))
-  e.diapos[i].scrollTop = 0
-  raiz.querySelector("#cv-diapo-n").textContent = `${i + 1} / ${e.diapos.length} · ${e.diapos[i].dataset.titulo}`
-  raiz.querySelector('[data-diapo="-1"]').disabled = i === 0
-  raiz.querySelector('[data-diapo="1"]').disabled = i === e.diapos.length - 1
-  // Lo que se anima al llegar a pantalla se muestra ya
-  e.diapos[i].querySelectorAll(".cv-grafico").forEach((g) => g.classList.add("cv-visto"))
-}
-
-function salirPresentacion(raiz, e) {
-  const volver = e.diapos[e.diapo]
-  e.presentando = false
-  raiz.classList.remove("cv-presentando")
-  e.diapos.forEach((d) => d.classList.remove("cv-diapo-activa"))
-  raiz.querySelector("#cv-control-diapo").hidden = true
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
-  e.pantallaCompleta = false
-  volver?.scrollIntoView({ block: "start" })
 }

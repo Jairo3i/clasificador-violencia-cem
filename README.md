@@ -6,7 +6,7 @@ Es un ejercicio académico. No sirve para decidir casos reales ni reemplaza la e
 
 La aplicación está hecha en Streamlit y se despliega en Streamlit Community Cloud. La página tiene diseño propio (HTML, CSS y JavaScript) y se muestra dentro de Streamlit como un componente; todo el cálculo se hace en Python con el modelo entrenado.
 
-Secciones: explorar los datos, cómo se hizo, probar un caso (con comparación entre dos casos), el modelo por dentro (voto de los 150 árboles y camino de un árbol), resultados (con matriz de confusión interactiva), reto «¿Tú o el modelo?» con casos reales de prueba, y datos y límites. El botón «Presentar» muestra una sección por pantalla para exponer (flechas para avanzar, Esc para salir).
+La página funciona como un sitio de varias pantallas, y se cambia de una a otra con el menú, las flechas de los lados o las flechas del teclado: inicio, explorar los datos, cómo se hizo, probar un caso (con comparación entre dos casos), el modelo por dentro (voto de los 150 árboles y camino de un árbol), resultados (con matriz de confusión interactiva), reto «¿Tú o el modelo?» con casos reales de prueba, y datos y límites.
 
 ## Resultado
 
